@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdaScope — Beyond the Sparsity Assumption: Arbitrary-Distribution Infrared Small Target Detection</title>
+  <meta name="description" content="AdaScope decouples spatial existence classification (GEDM) from RL-driven observation scope refinement (ARFR) for Arbitrary-Distribution Infrared Small Target Detection. Achieves 0.602 mAP50 and 0.732 Recall50 on DenseSIRST." />
+  <meta name="keywords" content="AdaScope, Infrared Small Target Detection, IRSTD, Arbitrary-Distribution, Cluster Degree, GEDM, ARFR, GRPO, Reinforcement Learning, DenseSIRST, GrokCV" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AdaScope: Beyond the Sparsity Assumption (Arbitrary-Distribution IRSTD)" />
+  <meta property="og:description" content="Decoupling spatial existence classification (GEDM) from RL-driven observation scope refinement (ARFR) for arbitrary-distribution infrared small target detection." />
+  <meta property="og:image" content="https://grokcv.github.io/AdaScope/assets/img/og-preview.jpg" />
+  <meta property="og:url" content="https://grokcv.github.io/AdaScope/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AdaScope Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24"><rect width="28" height="28" rx="6" fill="#141824"/><g stroke="#475569" stroke-width="1" opacity="0.65"><line x1="10" y1="3" x2="10" y2="25"/><line x1="18" y1="3" x2="18" y2="25"/><line x1="3" y1="10" x2="25" y2="10"/><line x1="3" y1="18" x2="25" y2="18"/></g><rect x="7" y="7" width="14" height="14" rx="2.5" fill="none" stroke="#D94E1F" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="14" cy="14" r="2.6" fill="#FF7847"/></svg>
+        </span>
+        <span class="brand-text">AdaScope</span>
+        <span class="brand-org">GrokCV</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#overview" class="nav-link" data-nav="overview" data-i18n="nav.overview">Overview</a>
+        <a href="#cd-lab" class="nav-link" data-nav="cd-lab" data-i18n="nav.cdLab">CD Lab</a>
+        <a href="#method" class="nav-link" data-nav="method" data-i18n="nav.method">Method</a>
+        <a href="#benchmarks" class="nav-link" data-nav="benchmarks" data-i18n="nav.benchmarks">Benchmarks</a>
+        <a href="#visuals" class="nav-link" data-nav="visuals" data-i18n="nav.visuals">Visuals</a>
+        <a href="#citation" class="nav-link" data-nav="citation" data-i18n="nav.citation">BibTeX</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#overview" class="mobile-link" data-i18n="nav.overview">Overview</a>
+      <a href="#cd-lab" class="mobile-link" data-i18n="nav.cdLab">CD Lab</a>
+      <a href="#method" class="mobile-link" data-i18n="nav.method">Method</a>
+      <a href="#benchmarks" class="mobile-link" data-i18n="nav.benchmarks">Benchmarks</a>
+      <a href="#visuals" class="mobile-link" data-i18n="nav.visuals">Visuals</a>
+      <a href="#citation" class="mobile-link" data-i18n="nav.citation">BibTeX</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="venue-pill-row">
+          <span class="venue-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.venue">Preprint 2026 · Arbitrary-Distribution IRSTD</span></span>
+        </div>
+        <h1 class="hero-title" data-i18n-html="hero.title">Beyond the Sparsity Assumption:<br/><span class="title-accent">Arbitrary-Distribution</span> Infrared Small Target Detection</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Decoupling spatial existence classification (GEDM) from reinforcement-learning-driven observation scope refinement (ARFR) for robust detection across sparse, loose, and densely clustered infrared scenes.</p>
+        <div class="authors-block" id="authorsBlock"></div>
+        <div class="action-bar" id="actionBar">
+          <button type="button" class="btn btn-primary btn-disabled-soft" id="arxivBtn" data-action="arxiv">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="hero.btnPaper">Paper / arXiv</span>
+            <span class="btn-tag" data-i18n="hero.comingSoon">Coming Soon</span>
+          </button>
+          <a href="https://github.com/GrokCV/AdaScope" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span data-i18n="hero.btnCode">Code (GitHub)</span>
+          </a>
+          <a href="https://github.com/GrokCV/DenseSIRST" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span data-i18n="hero.btnDataset">DenseSIRST Dataset</span>
+          </a>
+          <a href="#citation" class="btn btn-outline">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h3l2-4V7H5v6h3"/><path d="M15 17h3l2-4V7h-6v6h3"/></svg>
+            <span data-i18n="hero.btnBibtex">BibTeX</span>
+          </a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-card--featured"><div class="kpi-top"><span class="kpi-label" data-i18n="kpi.mapLabel">DenseSIRST mAP₅₀</span><span class="kpi-delta">+19.03</span></div><div class="kpi-value">0.602</div><div class="kpi-note" data-i18n="kpi.mapNote">vs. best prior HFMNet (0.4117)</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label" data-i18n="kpi.recallLabel">DenseSIRST Recall₅₀</span><span class="kpi-delta">+16.00</span></div><div class="kpi-value">0.732</div><div class="kpi-note" data-i18n="kpi.recallNote">vs. highest prior Sparse R-CNN (0.572)</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label" data-i18n="kpi.cdLabel">High-CD Regime mAP₅₀</span><span class="kpi-delta">+30.70</span></div><div class="kpi-value">0.7834</div><div class="kpi-note" data-i18n="kpi.cdNote">#1 across Low, Mid &amp; High Cluster Degree</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label" data-i18n="kpi.sparseLabel">SIRST / IRSTD-1K mAP₅₀</span><span class="kpi-delta kpi-delta--cobalt">SOTA</span></div><div class="kpi-value">82.93% <span class="kpi-subval">/ 59.04%</span></div><div class="kpi-note" data-i18n="kpi.sparseNote">Strong sparse generalization at 31.87 FPS</div></div>
+        </div>
+        <figure class="figure-frame figure-frame--hero" data-lightbox-src="./assets/img/insights.webp" data-lightbox-title-key="fig.insightsBadge" data-lightbox-cap-key="fig.insightsCaption">
+          <div class="figure-toolbar">
+            <span class="figure-badge" data-i18n="fig.insightsBadge">Figure 1 · Core Motivation &amp; Paradigm Shift</span>
+            <button type="button" class="zoom-hint" aria-label="Zoom image"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span data-i18n="ui.clickZoom">Click to zoom</span></button>
+          </div>
+          <img src="./assets/img/insights.webp" alt="Challenges and core solutions for arbitrary-distribution IRSTD with GEDM and ARFR" width="2000" height="1115" fetchpriority="high" />
+          <figcaption data-i18n-html="fig.insightsCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="overview.eyebrow">01 · Overview &amp; Motivation</span>
+          <h2 class="section-title" data-i18n="overview.title">Why Arbitrary Target Distributions Break Existing Detectors</h2>
+        </div>
+        <div class="abstract-card">
+          <div class="abstract-label" data-i18n="overview.abstractLabel">Abstract</div>
+          <p class="abstract-text" data-i18n="overview.abstractText"></p>
+        </div>
+        <div class="principles-grid">
+          <article class="principle-card principle-card--legacy">
+            <div class="principle-tag" data-i18n="overview.legacyTag">Prevailing Coarse-to-Fine Paradigm</div>
+            <h3 data-i18n="overview.legacyTitle">Fragile Boundary Fitting + Static Cropping</h3>
+            <ul class="principle-list"><li data-i18n-html="overview.legacyP1"></li><li data-i18n-html="overview.legacyP2"></li><li data-i18n-html="overview.legacyP3"></li></ul>
+          </article>
+          <article class="principle-card principle-card--ours">
+            <div class="principle-tag principle-tag--thermal" data-i18n="overview.oursTag">AdaScope Reformulation (Ours)</div>
+            <h3 data-i18n="overview.oursTitle">Invariant Existence + Reward-Driven Context</h3>
+            <ul class="principle-list"><li data-i18n-html="overview.oursP1"></li><li data-i18n-html="overview.oursP2"></li><li data-i18n-html="overview.oursP3"></li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cd-lab">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="cdLab.eyebrow">02 · Interactive Task Explorer</span>
+          <h2 class="section-title" data-i18n="cdLab.title">Cluster Degree (CD) Intuition Lab</h2>
+          <p class="section-lead" data-i18n="cdLab.lead"></p>
+        </div>
+        <div class="lab-shell">
+          <div class="lab-stage">
+            <div class="lab-stage-bar">
+              <div class="lab-mode-switch" role="tablist" aria-label="Detection paradigm overlay">
+                <button type="button" class="lab-mode-btn is-active" data-lab-mode="adascope" data-i18n="cdLab.modeAdaScope">AdaScope (GEDM + ARFR)</button>
+                <button type="button" class="lab-mode-btn" data-lab-mode="legacy" data-i18n="cdLab.modeLegacy">Boundary Fitting</button>
+                <button type="button" class="lab-mode-btn" data-lab-mode="raw" data-i18n="cdLab.modeRaw">Raw IR Scene</button>
+              </div>
+              <button type="button" class="lab-regen-btn" id="labRegenBtn" data-i18n="cdLab.reseed">Resample Scene</button>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="cdCanvas" width="640" height="400" aria-label="Interactive infrared target distribution simulator"></canvas>
+              <div class="lab-hud-badge" id="labRegimeHud"><span class="hud-dot"></span><span id="labHudText">Mid-CD · 0.74</span></div>
+            </div>
+            <div class="lab-legend" id="labLegend"></div>
+          </div>
+          <div class="lab-panel">
+            <div class="lab-formula-box">
+              <div class="formula-header"><span class="formula-caption" data-i18n="cdLab.formulaLabel">Cluster Degree Formula</span><span class="regime-pill" id="labRegimeBadge">Mid Regime</span></div>
+              <div class="math-display" data-math="\mathrm{CD} = r \cdot \log_2(1 + \bar{m}) \cdot \bar{c}">CD = r · log₂(1 + m̄) · c̄</div>
+              <div class="lab-live-equation" id="labLiveReadout">0.74 = 0.75 × log₂(1 + 4.5) × 0.40</div>
+              <div class="cd-meter"><div class="cd-meter-track"><div class="cd-meter-zone zone-low"><span>Low &lt; 0.50</span></div><div class="cd-meter-zone zone-mid"><span>Mid [0.50, 1.00)</span></div><div class="cd-meter-zone zone-high"><span>High ≥ 1.00</span></div><div class="cd-meter-pointer" id="cdMeterPointer" style="left: 42%;"></div></div></div>
+            </div>
+            <div class="lab-presets">
+              <div class="control-group-label" data-i18n="cdLab.presetsLabel">Scenario Presets</div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-preset="low" data-i18n="cdLab.presetLow">Low-CD · Loose / Sparse</button>
+                <button type="button" class="preset-btn is-active" data-preset="mid" data-i18n="cdLab.presetMid">Mid-CD · Mixed Groups</button>
+                <button type="button" class="preset-btn" data-preset="high" data-i18n="cdLab.presetHigh">High-CD · Dense Crowded</button>
+              </div>
+            </div>
+            <div class="lab-sliders">
+              <label class="slider-row"><div class="slider-meta"><span data-i18n="cdLab.sliderR">Participation Ratio (r)</span><strong class="mono" id="valR">0.75</strong></div><input type="range" id="sliderR" min="0.10" max="1.00" step="0.05" value="0.75" /></label>
+              <label class="slider-row"><div class="slider-meta"><span data-i18n="cdLab.sliderM">Mean Cluster Size (m̄)</span><strong class="mono" id="valM">4.5</strong></div><input type="range" id="sliderM" min="2.0" max="12.0" step="0.5" value="4.5" /></label>
+              <label class="slider-row"><div class="slider-meta"><span data-i18n="cdLab.sliderC">Mean Compactness (c̄)</span><strong class="mono" id="valC">0.42</strong></div><input type="range" id="sliderC" min="0.12" max="0.85" step="0.02" value="0.42" /></label>
+            </div>
+            <div class="lab-insight-box" id="labInsightBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tinted" id="method">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="method.eyebrow">03 · The AdaScope Framework</span>
+          <h2 class="section-title" data-i18n="method.title">Asynchronous Divide-and-Conquer Architecture</h2>
+          <p class="section-lead" data-i18n="method.lead"></p>
+        </div>
+        <figure class="figure-frame" data-lightbox-src="./assets/img/pipeline.webp" data-lightbox-title-key="fig.pipelineBadge" data-lightbox-cap-key="fig.pipelineCaption">
+          <div class="figure-toolbar">
+            <span class="figure-badge" data-i18n="fig.pipelineBadge">Figure 2 · Overall Architecture of AdaScope</span>
+            <button type="button" class="zoom-hint" aria-label="Zoom image"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span data-i18n="ui.clickZoom">Click to zoom</span></button>
+          </div>
+          <img src="./assets/img/pipeline.webp" alt="Overall architecture of AdaScope" width="2400" height="1338" loading="lazy" />
+          <figcaption data-i18n-html="fig.pipelineCaption"></figcaption>
+        </figure>
+        <div class="flow-strip">
+          <div class="flow-step"><span class="flow-num">01</span><h4 data-i18n="method.step1Title">Shared Backbone + FPN</h4><p data-i18n="method.step1Desc"></p></div>
+          <div class="flow-step"><span class="flow-num">02</span><h4 data-i18n="method.step2Title">Global Full-Image Scan</h4><p data-i18n="method.step2Desc"></p></div>
+          <div class="flow-step"><span class="flow-num">03</span><h4 data-i18n="method.step3Title">GEDM → ARFR Local Branch</h4><p data-i18n="method.step3Desc"></p></div>
+          <div class="flow-step"><span class="flow-num">04</span><h4 data-i18n="method.step4Title">Weight-Frozen NMS Fusion</h4><p data-i18n="method.step4Desc"></p></div>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-header"><span class="module-chip module-chip--cobalt">Module A · Coarse Localization</span><h3 data-i18n="method.gedmTitle">GEDM: Grid-based Existence Discrimination</h3></div>
+            <p class="module-body" data-i18n="method.gedmBody"></p>
+            <div class="eq-stack">
+              <div class="eq-item"><div class="eq-label" data-i18n="method.gedmEq1Label">Existence Probability Map on High-Level C5 (stride 32)</div><div class="math-display" data-math="P = \sigma\!\left(h_{\mathrm{cls}}(C)\right) \in [0,1]^{H_g \times W_g}">P = σ(h_cls(C)) ∈ [0,1]^(Hg×Wg)</div></div>
+              <div class="eq-item"><div class="eq-label" data-i18n="method.gedmEq2Label">Focal Loss Supervision</div><div class="math-display" data-math="\mathcal{L}_{\mathrm{loc}} = \sum_{i,j} \mathrm{FL}(p_{i,j}, Y_{i,j}), \quad b_{i,j} = [js,\, is,\, (j+1)s,\, (i+1)s]">L_loc = Σ FL(p_ij, Y_ij)</div></div>
+            </div>
+            <div class="training-stages">
+              <div class="stages-title" data-i18n="method.trainTitle">3-Stage Asynchronous Optimization</div>
+              <div class="stage-pills">
+                <div class="stage-pill"><strong data-i18n="method.s1Name">Stage 1</strong><span data-i18n="method.s1Desc"></span></div>
+                <div class="stage-pill"><strong data-i18n="method.s2Name">Stage 2</strong><span data-i18n="method.s2Desc"></span></div>
+                <div class="stage-pill"><strong data-i18n="method.s3Name">Stage 3</strong><span data-i18n="method.s3Desc"></span></div>
+              </div>
+            </div>
+          </article>
+          <article class="module-card">
+            <div class="module-header"><span class="module-chip module-chip--thermal">Module B · Context Allocation</span><h3 data-i18n="method.arfrTitle">ARFR: Adaptive Receptive Field Refiner</h3></div>
+            <p class="module-body" data-i18n="method.arfrBody"></p>
+            <div class="eq-stack">
+              <div class="eq-item"><div class="eq-label" data-i18n="method.arfrEq1Label">Factorized Progressive Policy</div><div class="math-display" data-math="\pi_{\Theta}(\mathbf{a}\mid\mathbf{s}) = p_1(a_1\mid\mathbf{s})\, p_2(a_2\mid a_1;\mathbf{s})\, p_3(a_3\mid a_1;\mathbf{s})">π_Θ(a|s) = p1(a1|s) p2(a2|a1;s) p3(a3|a1;s)</div></div>
+              <div class="eq-item"><div class="eq-label" data-i18n="method.arfrEq2Label">Detection-Gain Intrinsic Reward</div><div class="math-display" data-math="Q = \lambda_1 \mathrm{Cov} + \lambda_2 \mathrm{Con} + \lambda_3 \mathrm{TP}, \quad R_{\mathrm{gain}} = Q_{\mathrm{refined}} - Q_{\mathrm{raw}}">Q = λ1 Cov + λ2 Con + λ3 TP, R_gain = Q_refined - Q_raw</div></div>
+            </div>
+            <figure class="figure-frame figure-frame--compact" data-lightbox-src="./assets/img/arfr.webp" data-lightbox-title-key="fig.arfrBadge" data-lightbox-cap-key="method.arfrBody">
+              <div class="figure-toolbar"><span class="figure-badge" data-i18n="fig.arfrBadge">Figure 3 · ARFR Policy &amp; Reward Architecture</span><button type="button" class="zoom-hint" aria-label="Zoom ARFR diagram"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="ui.clickZoom">Zoom</span></button></div>
+              <img src="./assets/img/arfr.webp" alt="Architecture of ARFR" width="2200" height="2200" loading="lazy" />
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="bench.eyebrow">04 · Quantitative Evaluation</span>
+          <h2 class="section-title" data-i18n="bench.title">Benchmarks &amp; Ablation Studies</h2>
+          <p class="section-lead" data-i18n="bench.lead"></p>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Benchmark categories">
+          <button type="button" class="tab-btn is-active" data-bench-tab="densesirst" role="tab" aria-selected="true" data-i18n="bench.tabDense">DenseSIRST SOTA (24 Methods)</button>
+          <button type="button" class="tab-btn" data-bench-tab="cd" role="tab" aria-selected="false" data-i18n="bench.tabCD">Cluster Degree Regimes</button>
+          <button type="button" class="tab-btn" data-bench-tab="sparse" role="tab" aria-selected="false" data-i18n="bench.tabSparse">SIRST &amp; IRSTD-1K (Sparse)</button>
+          <button type="button" class="tab-btn" data-bench-tab="ablations" role="tab" aria-selected="false" data-i18n="bench.tabAblations">Ablation Studies</button>
+        </div>
+        <div class="bench-panel is-active" id="panel-densesirst">
+          <div class="table-controls">
+            <div class="filter-pills" id="paradigmFilters" role="group" aria-label="Filter by paradigm">
+              <button type="button" class="filter-pill is-active" data-paradigm="ALL" data-i18n="bench.filterAll">All (24)</button>
+              <button type="button" class="filter-pill" data-paradigm="One-stage">One-stage (7)</button>
+              <button type="button" class="filter-pill" data-paradigm="Two-stage">Two-stage (3)</button>
+              <button type="button" class="filter-pill" data-paradigm="End2End">End2End (5)</button>
+              <button type="button" class="filter-pill" data-paradigm="Coarse2Fine">Coarse2Fine (9)</button>
+            </div>
+            <div class="table-hint" data-i18n="bench.sortHint">Click any numeric column header to sort</div>
+          </div>
+          <div class="table-card"><div class="table-scroll"><table class="data-table" id="tableDenseSIRST"></table></div><div class="table-footnote" data-i18n-html="bench.denseFootnote"></div></div>
+          <figure class="figure-frame figure-frame--sub" data-lightbox-src="./assets/img/training-curve.webp" data-lightbox-title-key="fig.curveBadge" data-lightbox-cap-key="fig.curveCaption">
+            <div class="figure-toolbar"><span class="figure-badge" data-i18n="fig.curveBadge">Training Convergence on DenseSIRST</span><button type="button" class="zoom-hint" aria-label="Zoom curve"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="ui.clickZoom">Zoom</span></button></div>
+            <img src="./assets/img/training-curve.webp" alt="Training curve on DenseSIRST" width="2000" height="741" loading="lazy" />
+            <figcaption data-i18n="fig.curveCaption"></figcaption>
+          </figure>
+        </div>
+        <div class="bench-panel" id="panel-cd" hidden>
+          <div class="chart-card">
+            <div class="chart-header"><div><h3 class="chart-title" data-i18n="bench.cdChartTitle"></h3><p class="chart-sub" data-i18n="bench.cdChartSub"></p></div><div class="metric-toggle" role="group"><button type="button" class="metric-toggle-btn is-active" data-cd-metric="map">mAP₅₀</button><button type="button" class="metric-toggle-btn" data-cd-metric="recall">Recall₅₀</button></div></div>
+            <div class="svg-chart-wrap" id="cdRegimeChart"></div>
+            <div class="chart-legend" id="cdChartLegend"></div>
+          </div>
+          <div class="table-card"><div class="table-scroll"><table class="data-table" id="tableCDStrata"></table></div><div class="table-footnote" data-i18n-html="bench.cdFootnote"></div></div>
+        </div>
+        <div class="bench-panel" id="panel-sparse" hidden>
+          <div class="callout-strip">
+            <div class="callout-stat"><span class="callout-k">SIRST mAP₅₀</span><strong class="callout-v">82.93%</strong><span class="callout-d" data-i18n="bench.sirstDelta"></span></div>
+            <div class="callout-stat"><span class="callout-k">IRSTD-1K mAP₅₀</span><strong class="callout-v">59.04%</strong><span class="callout-d" data-i18n="bench.irstdDelta"></span></div>
+            <div class="callout-stat"><span class="callout-k" data-i18n="bench.fpsLabel">Inference Speed</span><strong class="callout-v">31.87 <small>FPS</small></strong><span class="callout-d">39.81M Params · 117.5G FLOPs</span></div>
+          </div>
+          <div class="table-card"><div class="table-scroll"><table class="data-table" id="tableSparse"></table></div><div class="table-footnote" data-i18n-html="bench.sparseFootnote"></div></div>
+        </div>
+        <div class="bench-panel" id="panel-ablations" hidden>
+          <div class="ablation-top-grid">
+            <div class="table-card"><div class="card-subhead"><h3 data-i18n="bench.ablCompTitle"></h3><span class="card-chip">Table 4</span></div><div class="table-scroll"><table class="data-table" id="tableAblComponent"></table></div></div>
+            <div class="chart-card chart-card--compact"><div class="card-subhead"><h3 data-i18n="bench.ablExpTitle"></h3><span class="card-chip">Table 7</span></div><p class="chart-sub" data-i18n="bench.ablExpSub"></p><div class="svg-chart-wrap" id="expansionChart"></div></div>
+          </div>
+          <div class="ablation-mid-grid">
+            <div class="table-card"><div class="card-subhead"><h3 data-i18n="bench.ablRLTitle"></h3><span class="card-chip">Table 5</span></div><div class="table-scroll"><table class="data-table" id="tableAblRL"></table></div></div>
+            <div class="table-card"><div class="card-subhead"><h3 data-i18n="bench.ablStrideTitle"></h3><span class="card-chip">Table 6</span></div><div class="table-scroll"><table class="data-table" id="tableAblStride"></table></div></div>
+          </div>
+          <figure class="figure-frame figure-frame--sub" data-lightbox-src="./assets/img/detector-agnostic.webp" data-lightbox-title-key="fig.agnosticBadge" data-lightbox-cap-key="fig.agnosticCaption">
+            <div class="figure-toolbar"><span class="figure-badge" data-i18n="fig.agnosticBadge">Detector-Agnostic Integration Gains</span><button type="button" class="zoom-hint" aria-label="Zoom figure"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="ui.clickZoom">Zoom</span></button></div>
+            <img src="./assets/img/detector-agnostic.webp" alt="Detector-agnostic integration gains" width="2000" height="897" loading="lazy" />
+            <figcaption data-i18n="fig.agnosticCaption"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="visuals">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="visuals.eyebrow">05 · Qualitative Showcase &amp; Feature Analysis</span>
+          <h2 class="section-title" data-i18n="visuals.title">Seeing Existence Reasoning &amp; Adaptive Scopes in Action</h2>
+          <p class="section-lead" data-i18n="visuals.lead"></p>
+        </div>
+        <div class="slider-showcase">
+          <div class="slider-header">
+            <div><span class="module-chip module-chip--thermal" data-i18n="visuals.sliderChip"></span><h3 class="slider-title" data-i18n="visuals.sliderTitle"></h3><p class="slider-desc" data-i18n="visuals.sliderDesc"></p></div>
+            <div class="slider-quick-btns"><button type="button" class="quick-snap-btn" data-snap="100" data-i18n="visuals.snapC2">All C2</button><button type="button" class="quick-snap-btn is-active" data-snap="50">50 / 50</button><button type="button" class="quick-snap-btn" data-snap="0" data-i18n="visuals.snapC5">All C5</button></div>
+          </div>
+          <div class="compare-wrapper">
+            <div class="compare-stage" id="compareStage" tabindex="0" role="slider" aria-label="Compare low-level C2 and high-level C5 feature maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <img src="./assets/img/c5-backbone.webp" alt="High-level C5 semantic feature maps" class="compare-img compare-img--base" width="1600" height="1861" draggable="false" loading="lazy" />
+              <div class="compare-overlay" id="compareOverlay" style="clip-path: inset(0 50% 0 0);"><img src="./assets/img/c2-backbone.webp" alt="Low-level C2 feature maps" class="compare-img compare-img--top" width="1600" height="1861" draggable="false" loading="lazy" /></div>
+              <span class="compare-label compare-label--left" data-i18n="visuals.labelC2">Low-Level C2 · Clutter-Sensitive</span>
+              <span class="compare-label compare-label--right" data-i18n="visuals.labelC5">High-Level C5 · Semantic Existence</span>
+              <div class="compare-divider" id="compareDivider" style="left: 50%;"><div class="compare-knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+            </div>
+            <div class="compare-caption" data-i18n="visuals.sliderTip"></div>
+          </div>
+        </div>
+        <div class="gallery-block"><div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Qualitative figures"></div><div class="gallery-viewer" id="galleryViewer"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="container container--narrow">
+        <div class="section-head"><span class="section-eyebrow" data-i18n="cite.eyebrow">06 · Citation &amp; Resources</span><h2 class="section-title" data-i18n="cite.title">BibTeX</h2><p class="section-lead" data-i18n="cite.lead"></p></div>
+        <div class="bibtex-card">
+          <div class="bibtex-bar"><span class="bibtex-filename">adascope2026.bib</span><button type="button" class="copy-btn" id="copyBibBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-i18n="cite.copyBtn">Copy BibTeX</span></button></div>
+          <pre class="bibtex-pre"><code id="bibtexCode">@article{chen2026adascope,
+  title   = {Beyond the Sparsity Assumption: Arbitrary-Distribution Infrared Small Target Detection},
+  author  = {Chen, Jingtang and Liu, Zhu and Fu, Mingjian and Dai, Yimian},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://github.com/GrokCV/AdaScope}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left"><strong>AdaScope</strong> · <span data-i18n="footer.desc">Arbitrary-Distribution Infrared Small Target Detection</span></div>
+      <div class="footer-links"><a href="https://github.com/GrokCV/AdaScope" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/GrokCV/DenseSIRST" target="_blank" rel="noopener noreferrer">DenseSIRST</a><a href="https://github.com/GrokCV" target="_blank" rel="noopener noreferrer">GrokCV</a><a href="mailto:yimian.dai@gmail.com" data-i18n="footer.contact">Contact</a><span class="footer-license">Apache 2.0</span></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Figure viewer">
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><span class="lightbox-title" id="lbTitle">Figure</span><div class="lightbox-controls"><button type="button" class="lb-btn" id="lbZoomBtn" data-i18n="ui.toggleZoom">Zoom 1.8×</button><button type="button" class="lb-btn" id="lbCloseBtn" data-lb-close aria-label="Close">✕</button></div></div>
+      <div class="lightbox-body" id="lbBody"><img id="lbImg" src="" alt="" /></div>
+      <div class="lightbox-footer" id="lbCaption"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/cd-lab.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
