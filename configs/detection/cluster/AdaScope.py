@@ -1,8 +1,8 @@
-"""AdaScope: Adaptive Scope Refiner for DenseSIRST small-target detection.
+"""AdaScope-TOOD: AdaScope with a TOOD detection head on DenseSIRST.
 
 Usage:
-    python tools/test_det.py configs/detection/cluster/AdaScope.py CHECKPOINT.pth
-    python tools/train_det.py configs/detection/cluster/AdaScope.py
+    python tools/test_det.py configs/detection/cluster/AdaScope_TOOD.py CHECKPOINT.pth
+    python tools/train_det.py configs/detection/cluster/AdaScope_TOOD.py
 """
 import os.path as osp
 
@@ -23,7 +23,7 @@ custom_imports = dict(
     allow_failed_imports=False,
 )
 
-WORK_DIR = 'work_dirs/adascope_fcos_densesirst'
+WORK_DIR = 'work_dirs/adascope_tood_densesirst'
 
 # ── Model shortcuts ──────────────────────────────────────────────
 MAX_PATCHES_PER_IMG = 20
@@ -57,14 +57,52 @@ model = dict(
         core_stride=1, feat_channels=256,
         loss_cls=dict(type='FocalLoss', use_sigmoid=True, gamma=2.0, alpha=0.75,
             loss_weight=50.0), threshold=0.3),
-    global_bbox_head=dict(type='FCOSHead', num_classes=1, in_channels=256,
-        stacked_convs=4, feat_channels=256, strides=[8, 16, 32, 64, 128],
-        regress_ranges=((-1, 64), (64, 128), (128, 256), (256, 512), (512, INF)),
-        loss_cls=dict(type='FocalLoss', use_sigmoid=True, gamma=2.0, alpha=0.25,
-            loss_weight=1.0),
-        loss_bbox=dict(type='IoULoss', loss_weight=1.0),
-        loss_centerness=dict(type='CrossEntropyLoss', use_sigmoid=True,
-            loss_weight=1.0)),
+    global_bbox_head=dict(
+        type='TOODHead',
+        num_classes=1,
+        in_channels=256,
+        stacked_convs=6,
+        feat_channels=256,
+        anchor_type='anchor_free',
+        anchor_generator=dict(
+            type='AnchorGenerator',
+            ratios=[1.0],
+            octave_base_scale=8,
+            scales_per_octave=1,
+            strides=[8, 16, 32, 64, 128],
+        ),
+        bbox_coder=dict(
+            type='DeltaXYWHBBoxCoder',
+            target_means=[0.0, 0.0, 0.0, 0.0],
+            target_stds=[0.1, 0.1, 0.2, 0.2],
+        ),
+        initial_loss_cls=dict(
+            type='FocalLoss',
+            use_sigmoid=True,
+            activated=True,
+            gamma=2.0,
+            alpha=0.25,
+            loss_weight=1.0,
+        ),
+        loss_cls=dict(
+            type='QualityFocalLoss',
+            use_sigmoid=True,
+            activated=True,
+            beta=2.0,
+            loss_weight=1.0,
+        ),
+        loss_bbox=dict(type='GIoULoss', loss_weight=2.0),
+        train_cfg=dict(
+            initial_epoch=4,
+            initial_assigner=dict(type='ATSSAssigner', topk=9),
+            assigner=dict(type='TaskAlignedAssigner', topk=13),
+            alpha=1.0,
+            beta=6.0,
+            allowed_border=-1,
+            pos_weight=-1,
+            debug=False,
+        ),
+    ),
     refiner=dict(type='AdaScopeRefiner', in_channels=256,
         feat_channels=256, num_ins=5, fusion_level=2, fusion_type='concat',
         resize_mode='bilinear', state_roi_size=(7, 7), state_sampling_ratio=2,
@@ -79,7 +117,16 @@ model = dict(
     proposal_smooth_l1_beta=1.0, proposal_min_box_size=2.0,
     proposal_use_detached_logits=True, proposal_offset_clamp=1.5,
     proposal_scale_log_clamp=1.0,
-    train_cfg=None,
+    train_cfg=dict(
+        initial_epoch=4,
+        initial_assigner=dict(type='ATSSAssigner', topk=9),
+        assigner=dict(type='TaskAlignedAssigner', topk=13),
+        alpha=1.0,
+        beta=6.0,
+        allowed_border=-1,
+        pos_weight=-1,
+        debug=False,
+    ),
     test_cfg=dict(nms_pre=1000, min_bbox_size=0, score_thr=0.05,
         nms=dict(type='nms', iou_threshold=0.5), max_per_img=100),
     enable_external_local=True, external_local_frozen=True,
@@ -89,22 +136,70 @@ model = dict(
     ext_local_score_thr=0.05, ext_local_score_scale=1.0,
     ext_local_batch_size=8, ext_local_max_per_patch=100,
     stitched_cell_size=(256, 256), stitched_cell_gap=8, stitched_max_cols=4,
-    policy_reward_det_weight=1.25, policy_reward_geo_weight=0.05,
-    policy_reward_area_weight=0.02, policy_reward_fp_weight=0.15,
-    policy_reward_peak_weight=1.0, policy_reward_mass_weight=0.3,
-    policy_reward_count_weight=0.25, policy_reward_purity_weight=0.1,
+    policy_reward_det_weight=1.0, policy_reward_geo_weight=0.2,
+    policy_reward_area_weight=0.1, policy_reward_fp_weight=0.15,
+    policy_reward_peak_weight=1.0, policy_reward_mass_weight=0.25,
+    policy_reward_count_weight=0.15, policy_reward_purity_weight=0.1,
     policy_reward_outside_mass_weight=0.05, policy_cover_penalty_weight=0.05,
     policy_use_gtcluster_det_baseline=False, policy_fp_iou_thr=0.1,
-    policy_margin_reg_weight=0.0, policy_reward_clip=2.0, policy_train_topk=8,
-    grpo_group_size=4, grpo_update_steps=4, grpo_clip_eps=0.1,
-    grpo_policy_clip_enabled=True, grpo_entropy_weight=0.0005,
-    grpo_shift_reg_weight=0.0, grpo_margin_reg_weight=0.0,
-    grpo_cover_reg_weight=0.0, grpo_area_reg_weight=0.0,
-    grpo_shift_mag_reg_weight=0.0, grpo_area_budget=6.0,
-    grpo_cover_keep_ratio=0.85, grpo_dense_min_gt=0, grpo_advantage_eps=1e-6,
+    policy_margin_reg_weight=0.01, policy_reward_clip=2.0, policy_train_topk=8,
+    grpo_group_size=4, grpo_update_steps=2, grpo_clip_eps=0.2,
+    grpo_policy_clip_enabled=False, grpo_entropy_weight=0.001,
+    grpo_shift_reg_weight=None, grpo_margin_reg_weight=0.25,
+    grpo_cover_reg_weight=0.5, grpo_area_reg_weight=0.1,
+    grpo_shift_mag_reg_weight=0.02, grpo_area_budget=2.0,
+    grpo_cover_keep_ratio=0.9, grpo_dense_min_gt=2, grpo_advantage_eps=1e-6,
     grpo_ref_kl_weight=0.0, grpo_ref_kl_loss_scale=0.0,
     grpo_ref_kl_safe_max=0.0, grpo_use_reference_policy=False,
     refiner_sup_center_weight=1.0, refiner_sup_use_policy_topk=False,
+)
+
+# ── Dense training budget ────────────────────────────────────────
+# The TOOD schedule uses 20 epochs; repeat the 768-image trainval split
+# three times so each epoch sees the same number of iterations as the
+# reported experiments.
+train_dataloader = dict(
+    batch_size=2,
+    num_workers=2,
+    persistent_workers=True,
+    sampler=dict(type='DefaultSampler', shuffle=True),
+    dataset=dict(
+        _delete_=True,
+        type='RepeatDataset',
+        times=3,
+        dataset=dict(
+            type='deepir.SIRSTVOCDetDataset',
+            data_root='/path/to/your/DenseSIRST/SIRSTdevkit',
+            ann_file='Splits/trainval_v2.txt',
+            data_prefix=dict(sub_data_root=''),
+            filter_cfg=dict(filter_empty_gt=False, min_size=0, bbox_min_size=0),
+            pipeline=[
+                dict(type='LoadImageFromFile', backend_args=None),
+                dict(type='LoadAnnotations', with_bbox=True),
+                dict(type='Resize', scale=(512, 512), keep_ratio=False),
+                dict(
+                    type='AdaScopeClusterTargets',
+                    stride=32,
+                    rf_scale_bins=(1.5, 3.0),
+                    cluster_xml_suffix='_with_clusters.xml',
+                    cluster_tag='cluster',
+                    cluster_name='Target',
+                    cluster_xml_subdir='/path/to/your/DenseSIRST/SIRSTdevkit/SIRST/Cluster_relabel_graph_v2',
+                    missing_policy='empty',
+                    minus_one=True,
+                ),
+                dict(
+                    type='PackDetInputs',
+                    meta_keys=('img_id', 'img_path', 'ori_shape', 'img_shape',
+                               'scale_factor', 'gt_cls_map', 'gt_offset_map',
+                               'gt_offset_weight', 'gt_scale_map',
+                               'gt_scale_weight', 'gt_rf_level', 'gt_rf_weight',
+                               'gt_cluster_bboxes'),
+                ),
+            ],
+            backend_args=None,
+        ),
+    ),
 )
 
 # ── Optimizer ────────────────────────────────────────────────────
@@ -116,10 +211,10 @@ optim_wrapper = dict(
 )
 param_scheduler = [
     dict(type='LinearLR', start_factor=1.0/3, by_epoch=False, begin=0, end=500),
-    dict(type='MultiStepLR', begin=0, end=28, by_epoch=True,
-         milestones=[20, 26], gamma=0.1),
+    dict(type='MultiStepLR', begin=0, end=20, by_epoch=True,
+         milestones=[12, 18], gamma=0.1),
 ]
-train_cfg = dict(type='EpochBasedTrainLoop', max_epochs=28, val_interval=1)
+train_cfg = dict(type='EpochBasedTrainLoop', max_epochs=20, val_interval=1)
 val_cfg = dict(type='ValLoop')
 test_cfg = dict(type='TestLoop')
 
