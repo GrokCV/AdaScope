@@ -545,3 +545,109 @@ button { font-family: inherit; cursor: pointer; }
   .lab-bottom-grid, .arfr-showcase { grid-template-columns: 1fr; }
   .lab-drag-hint { display: none; }
 }
+
+
+
+/* V3_POLISH_START */
+.cd-hero-control {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px 24px;
+  align-items: center;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.cd-slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.cd-slider-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.cd-slider-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cd-live-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-thermal);
+}
+.cd-hero-range {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--accent-thermal);
+  cursor: pointer;
+}
+.cd-scale-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+.cd-quick-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.lab-controls-box { padding: 0; background: transparent; border: none; }
+.lab-controls-box .lab-insight-box { height: 100%; margin: 0; padding: 16px 18px; font-size: 0.88rem; line-height: 1.65; }
+
+/* Horizontal 3-Column Training Band below Full-Width Figure 3 */
+.training-band {
+  margin-top: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.training-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 16px;
+}
+.training-band-head h3 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.training-band-lead { margin: 0; max-width: 540px; font-size: 0.88rem; color: var(--ink-secondary); }
+.stage-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.stage-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.stage-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.stage-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.55; }
+
+@media (max-width: 960px) {
+  .cd-hero-control, .stage-grid-3 { grid-template-columns: 1fr; }
+  .cd-quick-col { align-items: flex-start; }
+}

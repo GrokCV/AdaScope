@@ -130,77 +130,72 @@
     <section class="section" id="cd-lab">
       <div class="container">
         <div class="section-head">
-          <span class="section-eyebrow" data-i18n="cdLab.eyebrow">02 · Interactive Distribution &amp; Scope Lab</span>
-          <h2 class="section-title" data-i18n="cdLab.title">Cluster Degree (CD) Visual Lab: Why Existence + Adaptive Scope Wins</h2>
+          <span class="section-eyebrow" data-i18n="cdLab.eyebrow">02 · Interactive Distribution &amp; Receptive Field Lab</span>
+          <h2 class="section-title" data-i18n="cdLab.title">Cluster Degree (CD) Visual Lab</h2>
           <p class="section-lead" data-i18n="cdLab.lead"></p>
         </div>
 
         <div class="lab-showcase">
-          <!-- Top Bar: Presets + View Modes -->
-          <div class="lab-toolbar">
-            <div class="preset-group" role="group" aria-label="Cluster Degree regime presets">
-              <button type="button" class="preset-btn" data-preset="low" data-i18n="cdLab.presetLow">Low-CD · Loose &amp; Isolated</button>
-              <button type="button" class="preset-btn is-active" data-preset="mid" data-i18n="cdLab.presetMid">Mid-CD · Irregular Groups</button>
-              <button type="button" class="preset-btn" data-preset="high" data-i18n="cdLab.presetHigh">High-CD · Compact Crowded</button>
-            </div>
-            <div class="lab-toolbar-right">
-              <div class="lab-mode-switch" role="tablist" aria-label="Visualization mode">
-                <button type="button" class="lab-mode-btn is-active" data-lab-mode="compare" data-i18n="cdLab.modeCompare">Side-by-Side Compare</button>
-                <button type="button" class="lab-mode-btn" data-lab-mode="geometry" data-i18n="cdLab.modeGeometry">Exact Cluster Graph (Appendix A)</button>
-                <button type="button" class="lab-mode-btn" data-lab-mode="adascope" data-i18n="cdLab.modeAdaScope">AdaScope Detail</button>
+          <!-- Hero Direct CD Slider Bar -->
+          <div class="cd-hero-control">
+            <div class="cd-slider-col">
+              <div class="cd-slider-top">
+                <label for="sliderTargetCD" class="cd-slider-label" data-i18n="cdLab.targetCdLabel">Target Cluster Degree (CD)</label>
+                <div class="cd-slider-badges">
+                  <span class="cd-live-num mono" id="valTargetCD">0.70</span>
+                  <span class="regime-pill" id="labRegimeBadge">Mid Regime</span>
+                </div>
               </div>
-              <button type="button" class="lab-regen-btn" id="labRegenBtn" data-i18n="cdLab.reseed">Resample</button>
+              <input type="range" id="sliderTargetCD" class="cd-hero-range" min="0.15" max="1.65" step="0.05" value="0.70" />
+              <div class="cd-scale-ticks mono">
+                <span>0.15 · Low</span>
+                <span>0.50 (τ₁)</span>
+                <span>1.00 (τ₂)</span>
+                <span>1.65 · High</span>
+              </div>
+            </div>
+
+            <div class="cd-quick-col">
+              <div class="preset-group" role="group" aria-label="Cluster Degree regime presets">
+                <button type="button" class="preset-btn" data-preset="low" data-i18n="cdLab.presetLow">Low-CD · Loose</button>
+                <button type="button" class="preset-btn is-active" data-preset="mid" data-i18n="cdLab.presetMid">Mid-CD · Irregular</button>
+                <button type="button" class="preset-btn" data-preset="high" data-i18n="cdLab.presetHigh">High-CD · Compact</button>
+              </div>
+              <div class="lab-toolbar-right">
+                <div class="lab-mode-switch" role="tablist" aria-label="Visualization mode">
+                  <button type="button" class="lab-mode-btn is-active" data-lab-mode="compare" data-i18n="cdLab.modeCompare">Side-by-Side</button>
+                  <button type="button" class="lab-mode-btn" data-lab-mode="adascope" data-i18n="cdLab.modeAdaScope">AdaScope Focus</button>
+                  <button type="button" class="lab-mode-btn" data-lab-mode="geometry" data-i18n="cdLab.modeGeometry">Appendix A Graph</button>
+                </div>
+                <button type="button" class="lab-regen-btn" id="labRegenBtn" data-i18n="cdLab.reseed">Resample</button>
+              </div>
             </div>
           </div>
 
-          <!-- Dual / Single High-DPI Interactive IR Canvas -->
+          <!-- Minimalist High-DPI Dual / Single IR Canvas -->
           <div class="lab-canvas-wrap">
-            <canvas id="cdCanvas" width="1080" height="440" aria-label="Interactive Cluster Degree comparison between Boundary Fitting and AdaScope"></canvas>
-            <div class="lab-drag-hint" data-i18n="cdLab.dragHint">Tip: Drag any target directly on the canvas to watch clusters, CD, and scopes update live</div>
+            <canvas id="cdCanvas" width="1080" height="440" aria-label="Real-time generated infrared target clusters with AdaScope breathing-space receptive fields"></canvas>
+            <div class="lab-drag-hint" data-i18n="cdLab.dragHint">Drag any target dot on the canvas to watch clusters, exact CD, and receptive fields adapt live</div>
           </div>
 
-          <!-- Visual Status & Legend Strip -->
+          <!-- Clean Legend & Verdict Strip -->
           <div class="lab-status-bar">
             <div class="lab-legend" id="labLegend"></div>
             <div class="lab-verdict-pills" id="labVerdictPills"></div>
           </div>
 
-          <!-- Bottom Balanced 2-Column Exact Formula + Geometry Controls -->
+          <!-- Compact Exact Appendix A Formula + Intuitive Explanation -->
           <div class="lab-bottom-grid">
             <div class="lab-formula-box">
               <div class="formula-header">
-                <span class="formula-caption" data-i18n="cdLab.formulaLabel">Exact Appendix A Computation (Live from Canvas Boxes)</span>
-                <span class="regime-pill" id="labRegimeBadge">Mid Regime</span>
+                <span class="formula-caption" data-i18n="cdLab.formulaLabel">Exact Appendix A Readout (Computed from Generated Boxes)</span>
               </div>
-              <div class="math-display" data-math="\mathrm{CD} = r \cdot \log_2(1 + \bar{m}) \cdot \bar{c}, \quad c_k = \frac{O_k}{A_k}, \quad r = \frac{N_{\mathrm{clustered}}}{N}">CD = r · log₂(1 + m̄) · c̄</div>
+              <div class="math-display" data-math="\mathrm{CD} = r \cdot \log_2(1 + \bar{m}) \cdot \bar{c}, \quad c_k = \frac{O_k}{A_k}">CD = r · log₂(1 + m̄) · c̄</div>
               <div class="lab-live-equation" id="labLiveReadout"></div>
-              <div class="cd-meter">
-                <div class="cd-meter-track">
-                  <div class="cd-meter-zone zone-low"><span>Low &lt; 0.50</span></div>
-                  <div class="cd-meter-zone zone-mid"><span>Mid [0.50, 1.00)</span></div>
-                  <div class="cd-meter-zone zone-high"><span>High ≥ 1.00</span></div>
-                  <div class="cd-meter-pointer" id="cdMeterPointer" style="left: 44%;"></div>
-                </div>
-              </div>
               <div class="lab-cluster-chips" id="labClusterChips"></div>
             </div>
 
             <div class="lab-controls-box">
-              <div class="control-group-label" data-i18n="cdLab.controlsLabel">Adjust Physical Distribution Geometry</div>
-              <div class="lab-sliders">
-                <label class="slider-row">
-                  <div class="slider-meta"><span data-i18n="cdLab.sliderIso">Isolated Targets (controls r)</span><strong class="mono" id="valIso">2</strong></div>
-                  <input type="range" id="sliderIso" min="0" max="8" step="1" value="2" />
-                </label>
-                <label class="slider-row">
-                  <div class="slider-meta"><span data-i18n="cdLab.sliderM">Targets per Cluster (controls m̄)</span><strong class="mono" id="valM">6</strong></div>
-                  <input type="range" id="sliderM" min="3" max="10" step="1" value="6" />
-                </label>
-                <label class="slider-row">
-                  <div class="slider-meta"><span data-i18n="cdLab.sliderTight">Spatial Tightness (controls c̄ = Oₖ/Aₖ)</span><strong class="mono" id="valTight">52%</strong></div>
-                  <input type="range" id="sliderTight" min="10" max="96" step="2" value="52" />
-                </label>
-              </div>
               <div class="lab-insight-box" id="labInsightBox"></div>
             </div>
           </div>
@@ -259,27 +254,31 @@
           </article>
         </div>
 
-        <!-- Paired ARFR Figure + 3-Stage Asynchronous Training (Naturally Aligned Heights) -->
-        <div class="arfr-showcase">
-          <figure class="figure-frame figure-frame--arfr" data-lightbox-src="./assets/img/arfr.webp" data-lightbox-title-key="fig.arfrBadge" data-lightbox-cap-key="method.arfrBody">
-            <div class="figure-toolbar">
-              <span class="figure-badge" data-i18n="fig.arfrBadge">Figure 3 · ARFR Policy &amp; Reward Architecture</span>
-              <button type="button" class="zoom-hint" aria-label="Zoom ARFR diagram"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="ui.clickZoom">Click to zoom</span></button>
-            </div>
-            <img src="./assets/img/arfr.webp" alt="Architecture of the Adaptive Receptive Field Refiner (ARFR)" width="2200" height="2200" loading="lazy" />
-          </figure>
-
-          <div class="training-card">
-            <span class="module-chip module-chip--cobalt" data-i18n="method.trainChip">Asynchronous Optimization</span>
-            <h3 data-i18n="method.trainTitle">3-Stage Frozen-Reward Training Protocol</h3>
-            <p class="module-body" data-i18n="method.trainLead"></p>
-            <div class="stage-pills">
-              <div class="stage-pill"><strong data-i18n="method.s1Name">Stage 1</strong><span data-i18n="method.s1Desc"></span></div>
-              <div class="stage-pill"><strong data-i18n="method.s2Name">Stage 2</strong><span data-i18n="method.s2Desc"></span></div>
-              <div class="stage-pill"><strong data-i18n="method.s3Name">Stage 3</strong><span data-i18n="method.s3Desc"></span></div>
-            </div>
-            <div class="freeze-note" data-i18n-html="method.freezeWhy"></div>
+        <!-- Full-Width Wide Figure 3 (1.65:1) -->
+        <figure class="figure-frame figure-frame--sub" data-lightbox-src="./assets/img/arfr.webp" data-lightbox-title-key="fig.arfrBadge" data-lightbox-cap-key="fig.arfrCaption">
+          <div class="figure-toolbar">
+            <span class="figure-badge" data-i18n="fig.arfrBadge">Figure 3 · ARFR Policy &amp; Reward Architecture</span>
+            <button type="button" class="zoom-hint" aria-label="Zoom ARFR diagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span data-i18n="ui.clickZoom">Click to zoom</span></button>
           </div>
+          <img src="./assets/img/arfr.webp" alt="Architecture of the Adaptive Receptive Field Refiner (ARFR)" width="2400" height="1456" loading="lazy" />
+          <figcaption data-i18n-html="fig.arfrCaption"></figcaption>
+        </figure>
+
+        <!-- Horizontal 3-Column Training Protocol Strip -->
+        <div class="training-band">
+          <div class="training-band-head">
+            <div>
+              <span class="module-chip module-chip--cobalt" data-i18n="method.trainChip">Asynchronous Optimization</span>
+              <h3 data-i18n="method.trainTitle">3-Stage Frozen-Reward Training Protocol</h3>
+            </div>
+            <p class="training-band-lead" data-i18n="method.trainLead"></p>
+          </div>
+          <div class="stage-grid-3">
+            <div class="stage-card"><span class="stage-num" data-i18n="method.s1Name">Stage 1</span><p data-i18n="method.s1Desc"></p></div>
+            <div class="stage-card"><span class="stage-num" data-i18n="method.s2Name">Stage 2</span><p data-i18n="method.s2Desc"></p></div>
+            <div class="stage-card"><span class="stage-num" data-i18n="method.s3Name">Stage 3</span><p data-i18n="method.s3Desc"></p></div>
+          </div>
+          <div class="freeze-note" data-i18n-html="method.freezeWhy"></div>
         </div>
       </div>
     </section>
