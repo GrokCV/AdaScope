@@ -130,47 +130,79 @@
     <section class="section" id="cd-lab">
       <div class="container">
         <div class="section-head">
-          <span class="section-eyebrow" data-i18n="cdLab.eyebrow">02 · Interactive Task Explorer</span>
-          <h2 class="section-title" data-i18n="cdLab.title">Cluster Degree (CD) Intuition Lab</h2>
+          <span class="section-eyebrow" data-i18n="cdLab.eyebrow">02 · Interactive Distribution &amp; Scope Lab</span>
+          <h2 class="section-title" data-i18n="cdLab.title">Cluster Degree (CD) Visual Lab: Why Existence + Adaptive Scope Wins</h2>
           <p class="section-lead" data-i18n="cdLab.lead"></p>
         </div>
-        <div class="lab-shell">
-          <div class="lab-stage">
-            <div class="lab-stage-bar">
-              <div class="lab-mode-switch" role="tablist" aria-label="Detection paradigm overlay">
-                <button type="button" class="lab-mode-btn is-active" data-lab-mode="adascope" data-i18n="cdLab.modeAdaScope">AdaScope (GEDM + ARFR)</button>
-                <button type="button" class="lab-mode-btn" data-lab-mode="legacy" data-i18n="cdLab.modeLegacy">Boundary Fitting</button>
-                <button type="button" class="lab-mode-btn" data-lab-mode="raw" data-i18n="cdLab.modeRaw">Raw IR Scene</button>
+
+        <div class="lab-showcase">
+          <!-- Top Bar: Presets + View Modes -->
+          <div class="lab-toolbar">
+            <div class="preset-group" role="group" aria-label="Cluster Degree regime presets">
+              <button type="button" class="preset-btn" data-preset="low" data-i18n="cdLab.presetLow">Low-CD · Loose &amp; Isolated</button>
+              <button type="button" class="preset-btn is-active" data-preset="mid" data-i18n="cdLab.presetMid">Mid-CD · Irregular Groups</button>
+              <button type="button" class="preset-btn" data-preset="high" data-i18n="cdLab.presetHigh">High-CD · Compact Crowded</button>
+            </div>
+            <div class="lab-toolbar-right">
+              <div class="lab-mode-switch" role="tablist" aria-label="Visualization mode">
+                <button type="button" class="lab-mode-btn is-active" data-lab-mode="compare" data-i18n="cdLab.modeCompare">Side-by-Side Compare</button>
+                <button type="button" class="lab-mode-btn" data-lab-mode="geometry" data-i18n="cdLab.modeGeometry">Exact Cluster Graph (Appendix A)</button>
+                <button type="button" class="lab-mode-btn" data-lab-mode="adascope" data-i18n="cdLab.modeAdaScope">AdaScope Detail</button>
               </div>
-              <button type="button" class="lab-regen-btn" id="labRegenBtn" data-i18n="cdLab.reseed">Resample Scene</button>
+              <button type="button" class="lab-regen-btn" id="labRegenBtn" data-i18n="cdLab.reseed">Resample</button>
             </div>
-            <div class="lab-canvas-wrap">
-              <canvas id="cdCanvas" width="640" height="400" aria-label="Interactive infrared target distribution simulator"></canvas>
-              <div class="lab-hud-badge" id="labRegimeHud"><span class="hud-dot"></span><span id="labHudText">Mid-CD · 0.74</span></div>
-            </div>
-            <div class="lab-legend" id="labLegend"></div>
           </div>
-          <div class="lab-panel">
+
+          <!-- Dual / Single High-DPI Interactive IR Canvas -->
+          <div class="lab-canvas-wrap">
+            <canvas id="cdCanvas" width="1080" height="440" aria-label="Interactive Cluster Degree comparison between Boundary Fitting and AdaScope"></canvas>
+            <div class="lab-drag-hint" data-i18n="cdLab.dragHint">Tip: Drag any target directly on the canvas to watch clusters, CD, and scopes update live</div>
+          </div>
+
+          <!-- Visual Status & Legend Strip -->
+          <div class="lab-status-bar">
+            <div class="lab-legend" id="labLegend"></div>
+            <div class="lab-verdict-pills" id="labVerdictPills"></div>
+          </div>
+
+          <!-- Bottom Balanced 2-Column Exact Formula + Geometry Controls -->
+          <div class="lab-bottom-grid">
             <div class="lab-formula-box">
-              <div class="formula-header"><span class="formula-caption" data-i18n="cdLab.formulaLabel">Cluster Degree Formula</span><span class="regime-pill" id="labRegimeBadge">Mid Regime</span></div>
-              <div class="math-display" data-math="\mathrm{CD} = r \cdot \log_2(1 + \bar{m}) \cdot \bar{c}">CD = r · log₂(1 + m̄) · c̄</div>
-              <div class="lab-live-equation" id="labLiveReadout">0.74 = 0.75 × log₂(1 + 4.5) × 0.40</div>
-              <div class="cd-meter"><div class="cd-meter-track"><div class="cd-meter-zone zone-low"><span>Low &lt; 0.50</span></div><div class="cd-meter-zone zone-mid"><span>Mid [0.50, 1.00)</span></div><div class="cd-meter-zone zone-high"><span>High ≥ 1.00</span></div><div class="cd-meter-pointer" id="cdMeterPointer" style="left: 42%;"></div></div></div>
-            </div>
-            <div class="lab-presets">
-              <div class="control-group-label" data-i18n="cdLab.presetsLabel">Scenario Presets</div>
-              <div class="preset-row">
-                <button type="button" class="preset-btn" data-preset="low" data-i18n="cdLab.presetLow">Low-CD · Loose / Sparse</button>
-                <button type="button" class="preset-btn is-active" data-preset="mid" data-i18n="cdLab.presetMid">Mid-CD · Mixed Groups</button>
-                <button type="button" class="preset-btn" data-preset="high" data-i18n="cdLab.presetHigh">High-CD · Dense Crowded</button>
+              <div class="formula-header">
+                <span class="formula-caption" data-i18n="cdLab.formulaLabel">Exact Appendix A Computation (Live from Canvas Boxes)</span>
+                <span class="regime-pill" id="labRegimeBadge">Mid Regime</span>
               </div>
+              <div class="math-display" data-math="\mathrm{CD} = r \cdot \log_2(1 + \bar{m}) \cdot \bar{c}, \quad c_k = \frac{O_k}{A_k}, \quad r = \frac{N_{\mathrm{clustered}}}{N}">CD = r · log₂(1 + m̄) · c̄</div>
+              <div class="lab-live-equation" id="labLiveReadout"></div>
+              <div class="cd-meter">
+                <div class="cd-meter-track">
+                  <div class="cd-meter-zone zone-low"><span>Low &lt; 0.50</span></div>
+                  <div class="cd-meter-zone zone-mid"><span>Mid [0.50, 1.00)</span></div>
+                  <div class="cd-meter-zone zone-high"><span>High ≥ 1.00</span></div>
+                  <div class="cd-meter-pointer" id="cdMeterPointer" style="left: 44%;"></div>
+                </div>
+              </div>
+              <div class="lab-cluster-chips" id="labClusterChips"></div>
             </div>
-            <div class="lab-sliders">
-              <label class="slider-row"><div class="slider-meta"><span data-i18n="cdLab.sliderR">Participation Ratio (r)</span><strong class="mono" id="valR">0.75</strong></div><input type="range" id="sliderR" min="0.10" max="1.00" step="0.05" value="0.75" /></label>
-              <label class="slider-row"><div class="slider-meta"><span data-i18n="cdLab.sliderM">Mean Cluster Size (m̄)</span><strong class="mono" id="valM">4.5</strong></div><input type="range" id="sliderM" min="2.0" max="12.0" step="0.5" value="4.5" /></label>
-              <label class="slider-row"><div class="slider-meta"><span data-i18n="cdLab.sliderC">Mean Compactness (c̄)</span><strong class="mono" id="valC">0.42</strong></div><input type="range" id="sliderC" min="0.12" max="0.85" step="0.02" value="0.42" /></label>
+
+            <div class="lab-controls-box">
+              <div class="control-group-label" data-i18n="cdLab.controlsLabel">Adjust Physical Distribution Geometry</div>
+              <div class="lab-sliders">
+                <label class="slider-row">
+                  <div class="slider-meta"><span data-i18n="cdLab.sliderIso">Isolated Targets (controls r)</span><strong class="mono" id="valIso">2</strong></div>
+                  <input type="range" id="sliderIso" min="0" max="8" step="1" value="2" />
+                </label>
+                <label class="slider-row">
+                  <div class="slider-meta"><span data-i18n="cdLab.sliderM">Targets per Cluster (controls m̄)</span><strong class="mono" id="valM">6</strong></div>
+                  <input type="range" id="sliderM" min="3" max="10" step="1" value="6" />
+                </label>
+                <label class="slider-row">
+                  <div class="slider-meta"><span data-i18n="cdLab.sliderTight">Spatial Tightness (controls c̄ = Oₖ/Aₖ)</span><strong class="mono" id="valTight">52%</strong></div>
+                  <input type="range" id="sliderTight" min="10" max="96" step="2" value="52" />
+                </label>
+              </div>
+              <div class="lab-insight-box" id="labInsightBox"></div>
             </div>
-            <div class="lab-insight-box" id="labInsightBox"></div>
           </div>
         </div>
       </div>
@@ -190,41 +222,64 @@
           <img src="./assets/img/pipeline.webp" alt="Overall architecture of AdaScope" width="2400" height="1338" loading="lazy" />
           <figcaption data-i18n-html="fig.pipelineCaption"></figcaption>
         </figure>
+
         <div class="flow-strip">
           <div class="flow-step"><span class="flow-num">01</span><h4 data-i18n="method.step1Title">Shared Backbone + FPN</h4><p data-i18n="method.step1Desc"></p></div>
           <div class="flow-step"><span class="flow-num">02</span><h4 data-i18n="method.step2Title">Global Full-Image Scan</h4><p data-i18n="method.step2Desc"></p></div>
           <div class="flow-step"><span class="flow-num">03</span><h4 data-i18n="method.step3Title">GEDM → ARFR Local Branch</h4><p data-i18n="method.step3Desc"></p></div>
           <div class="flow-step"><span class="flow-num">04</span><h4 data-i18n="method.step4Title">Weight-Frozen NMS Fusion</h4><p data-i18n="method.step4Desc"></p></div>
         </div>
+
+        <!-- Balanced Symmetric 2-Column Module Theory Cards (Zero Empty Whitespace) -->
         <div class="module-grid">
           <article class="module-card">
             <div class="module-header"><span class="module-chip module-chip--cobalt">Module A · Coarse Localization</span><h3 data-i18n="method.gedmTitle">GEDM: Grid-based Existence Discrimination</h3></div>
             <p class="module-body" data-i18n="method.gedmBody"></p>
             <div class="eq-stack">
               <div class="eq-item"><div class="eq-label" data-i18n="method.gedmEq1Label">Existence Probability Map on High-Level C5 (stride 32)</div><div class="math-display" data-math="P = \sigma\!\left(h_{\mathrm{cls}}(C)\right) \in [0,1]^{H_g \times W_g}">P = σ(h_cls(C)) ∈ [0,1]^(Hg×Wg)</div></div>
-              <div class="eq-item"><div class="eq-label" data-i18n="method.gedmEq2Label">Focal Loss Supervision</div><div class="math-display" data-math="\mathcal{L}_{\mathrm{loc}} = \sum_{i,j} \mathrm{FL}(p_{i,j}, Y_{i,j}), \quad b_{i,j} = [js,\, is,\, (j+1)s,\, (i+1)s]">L_loc = Σ FL(p_ij, Y_ij)</div></div>
+              <div class="eq-item"><div class="eq-label" data-i18n="method.gedmEq2Label">Focal Loss Supervision (Preserves Weak Isolated Targets)</div><div class="math-display" data-math="\mathcal{L}_{\mathrm{loc}} = \sum_{i,j} \mathrm{FL}(p_{i,j}, Y_{i,j}), \quad b_{i,j} = [js,\, is,\, (j+1)s,\, (i+1)s]">L_loc = Σ FL(p_ij, Y_ij)</div></div>
             </div>
-            <div class="training-stages">
-              <div class="stages-title" data-i18n="method.trainTitle">3-Stage Asynchronous Optimization</div>
-              <div class="stage-pills">
-                <div class="stage-pill"><strong data-i18n="method.s1Name">Stage 1</strong><span data-i18n="method.s1Desc"></span></div>
-                <div class="stage-pill"><strong data-i18n="method.s2Name">Stage 2</strong><span data-i18n="method.s2Desc"></span></div>
-                <div class="stage-pill"><strong data-i18n="method.s3Name">Stage 3</strong><span data-i18n="method.s3Desc"></span></div>
-              </div>
-            </div>
+            <ul class="module-highlights">
+              <li data-i18n-html="method.gedmKey1"></li>
+              <li data-i18n-html="method.gedmKey2"></li>
+            </ul>
           </article>
+
           <article class="module-card">
             <div class="module-header"><span class="module-chip module-chip--thermal">Module B · Context Allocation</span><h3 data-i18n="method.arfrTitle">ARFR: Adaptive Receptive Field Refiner</h3></div>
             <p class="module-body" data-i18n="method.arfrBody"></p>
             <div class="eq-stack">
-              <div class="eq-item"><div class="eq-label" data-i18n="method.arfrEq1Label">Factorized Progressive Policy</div><div class="math-display" data-math="\pi_{\Theta}(\mathbf{a}\mid\mathbf{s}) = p_1(a_1\mid\mathbf{s})\, p_2(a_2\mid a_1;\mathbf{s})\, p_3(a_3\mid a_1;\mathbf{s})">π_Θ(a|s) = p1(a1|s) p2(a2|a1;s) p3(a3|a1;s)</div></div>
-              <div class="eq-item"><div class="eq-label" data-i18n="method.arfrEq2Label">Detection-Gain Intrinsic Reward</div><div class="math-display" data-math="Q = \lambda_1 \mathrm{Cov} + \lambda_2 \mathrm{Con} + \lambda_3 \mathrm{TP}, \quad R_{\mathrm{gain}} = Q_{\mathrm{refined}} - Q_{\mathrm{raw}}">Q = λ1 Cov + λ2 Con + λ3 TP, R_gain = Q_refined - Q_raw</div></div>
+              <div class="eq-item"><div class="eq-label" data-i18n="method.arfrEq1Label">Factorized Progressive Policy (Center → Shape → Expansion)</div><div class="math-display" data-math="\pi_{\Theta}(\mathbf{a}\mid\mathbf{s}) = p_1(a_1\mid\mathbf{s})\, p_2(a_2\mid a_1;\mathbf{s})\, p_3(a_3\mid a_1;\mathbf{s})">π_Θ(a|s) = p1(a1|s) p2(a2|a1;s) p3(a3|a1;s)</div></div>
+              <div class="eq-item"><div class="eq-label" data-i18n="method.arfrEq2Label">Detection-Gain Intrinsic Reward (Frozen Downstream Feedback)</div><div class="math-display" data-math="Q = \lambda_1 \mathrm{Cov} + \lambda_2 \mathrm{Con} + \lambda_3 \mathrm{TP}, \quad R_{\mathrm{gain}} = Q_{\mathrm{refined}} - Q_{\mathrm{raw}}">Q = λ1 Cov + λ2 Con + λ3 TP, R_gain = Q_refined - Q_raw</div></div>
             </div>
-            <figure class="figure-frame figure-frame--compact" data-lightbox-src="./assets/img/arfr.webp" data-lightbox-title-key="fig.arfrBadge" data-lightbox-cap-key="method.arfrBody">
-              <div class="figure-toolbar"><span class="figure-badge" data-i18n="fig.arfrBadge">Figure 3 · ARFR Policy &amp; Reward Architecture</span><button type="button" class="zoom-hint" aria-label="Zoom ARFR diagram"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="ui.clickZoom">Zoom</span></button></div>
-              <img src="./assets/img/arfr.webp" alt="Architecture of ARFR" width="2200" height="2200" loading="lazy" />
-            </figure>
+            <ul class="module-highlights">
+              <li data-i18n-html="method.arfrKey1"></li>
+              <li data-i18n-html="method.arfrKey2"></li>
+            </ul>
           </article>
+        </div>
+
+        <!-- Paired ARFR Figure + 3-Stage Asynchronous Training (Naturally Aligned Heights) -->
+        <div class="arfr-showcase">
+          <figure class="figure-frame figure-frame--arfr" data-lightbox-src="./assets/img/arfr.webp" data-lightbox-title-key="fig.arfrBadge" data-lightbox-cap-key="method.arfrBody">
+            <div class="figure-toolbar">
+              <span class="figure-badge" data-i18n="fig.arfrBadge">Figure 3 · ARFR Policy &amp; Reward Architecture</span>
+              <button type="button" class="zoom-hint" aria-label="Zoom ARFR diagram"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="ui.clickZoom">Click to zoom</span></button>
+            </div>
+            <img src="./assets/img/arfr.webp" alt="Architecture of the Adaptive Receptive Field Refiner (ARFR)" width="2200" height="2200" loading="lazy" />
+          </figure>
+
+          <div class="training-card">
+            <span class="module-chip module-chip--cobalt" data-i18n="method.trainChip">Asynchronous Optimization</span>
+            <h3 data-i18n="method.trainTitle">3-Stage Frozen-Reward Training Protocol</h3>
+            <p class="module-body" data-i18n="method.trainLead"></p>
+            <div class="stage-pills">
+              <div class="stage-pill"><strong data-i18n="method.s1Name">Stage 1</strong><span data-i18n="method.s1Desc"></span></div>
+              <div class="stage-pill"><strong data-i18n="method.s2Name">Stage 2</strong><span data-i18n="method.s2Desc"></span></div>
+              <div class="stage-pill"><strong data-i18n="method.s3Name">Stage 3</strong><span data-i18n="method.s3Desc"></span></div>
+            </div>
+            <div class="freeze-note" data-i18n-html="method.freezeWhy"></div>
+          </div>
         </div>
       </div>
     </section>

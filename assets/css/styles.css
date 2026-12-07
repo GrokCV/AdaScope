@@ -200,7 +200,7 @@ button { font-family: inherit; cursor: pointer; }
 .eq-stack { display: flex; flex-direction: column; gap: 10px; }
 .eq-item { background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 10px 14px; }
 .eq-label { font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 4px; }
-.training-stages { margin-top: auto; padding-top: 18px; }
+.training-stages { margin-top: 16px; padding-top: 16px; }
 .stages-title { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 10px; }
 .stage-pills { display: flex; flex-direction: column; gap: 8px; }
 .stage-pill { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 10px; font-size: 0.85rem; }
@@ -336,4 +336,212 @@ button { font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+
+/* V2_POLISH_START */
+
+/* ==========================================================================
+   V2 Polish: Zero-Whitespace Balanced Grids & Upgraded Dual CD Lab
+   ========================================================================== */
+
+.lab-showcase {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 20px;
+}
+
+.lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preset-group .preset-btn {
+  padding: 7px 13px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+.lab-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#cdCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 440;
+  cursor: grab;
+}
+#cdCanvas:active { cursor: grabbing; }
+
+.lab-drag-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(13, 19, 33, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #CBD5E1;
+  font-size: 0.73rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.lab-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 12px 0 16px;
+  padding: 10px 14px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+.lab-status-bar .lab-legend {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.lab-verdict-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.verdict-pill--bad {
+  background: var(--accent-drop-soft);
+  color: var(--accent-drop);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+.verdict-pill--good {
+  background: var(--accent-gain-soft);
+  color: var(--accent-gain);
+  border: 1px solid rgba(5, 150, 105, 0.24);
+}
+
+.lab-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 18px;
+  align-items: start;
+}
+.lab-bottom-grid .lab-formula-box { margin-bottom: 0; }
+
+.lab-controls-box {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.lab-cluster-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-hairline);
+}
+.cluster-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+}
+.cluster-chip--iso {
+  color: var(--accent-gain);
+  border-color: rgba(5, 150, 105, 0.25);
+  background: rgba(5, 150, 105, 0.06);
+}
+
+/* Balanced Method Section — Zero Stretched Whitespace */
+.module-grid { align-items: stretch; margin-bottom: 22px; }
+.module-card { padding: 24px; }
+.module-highlights {
+  margin: 14px 0 0;
+  padding: 14px 0 0 18px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+.module-highlights li { margin-bottom: 6px; }
+.module-highlights li:last-child { margin-bottom: 0; }
+.module-highlights strong { color: var(--ink-primary); }
+
+.arfr-showcase {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 20px;
+  align-items: center;
+}
+.figure-frame--arfr {
+  border-radius: var(--radius-lg);
+}
+.figure-frame--arfr img {
+  max-height: 460px;
+  width: auto;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.training-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+.training-card h3 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; }
+.freeze-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-thermal-soft);
+  border: 1px solid var(--accent-thermal-border);
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  line-height: 1.55;
+}
+
+/* Prevent any whitespace stretching in ablation & benchmark grids */
+.ablation-top-grid, .ablation-mid-grid { align-items: start; }
+
+@media (max-width: 960px) {
+  .lab-bottom-grid, .arfr-showcase { grid-template-columns: 1fr; }
+  .lab-drag-hint { display: none; }
 }
